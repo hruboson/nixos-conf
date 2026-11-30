@@ -68,7 +68,7 @@
 
           # browser
           firefox
-          floorp-bin
+          ungoogled-chromium
 
           # office
           libreoffice-fresh
