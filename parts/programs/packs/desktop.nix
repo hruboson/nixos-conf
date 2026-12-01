@@ -47,6 +47,7 @@
           kdePackages.qtimageformats
           application-menu
           android-file-transfer
+		  deluge
 
           # img, video, audio
           oculante-wrapped
