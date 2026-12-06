@@ -371,6 +371,7 @@
   <Action name="window"/>
   <Separator/>
   <Separator weakSeparator="1"/>
+  <Separator weakSeparator="1"/>
   <Menu alreadyVisited="1" name="tools" noMerge="1">
    <text translationDomain="krita">&amp;Tools</text>
    <Menu name="scripts" noMerge="1">
@@ -446,6 +447,10 @@
   <Action name="composite_actions"/>
   <Action name="brushslider1"/>
   <Action name="brushslider2"/>
+  <Action name="KisToolSelectContiguous"/>
+  <Action name="deselect"/>
+  <Action name="KisAssistantTool"/>
+  <Action name="view_ruler"/>
   <Action name="expanding_spacer_1"/>
   <Action name="select_layout"/>
   <Action name="workspaces"/>
