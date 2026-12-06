@@ -1,5 +1,5 @@
 <!DOCTYPE kpartgui>
-<kpartgui xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" name="Krita" xmlns="http://www.kde.org/standards/kxmlgui/1.0" xsi:schemaLocation="http://www.kde.org/standards/kxmlgui/1.0  http://www.kde.org/standards/kxmlgui/1.0/kxmlgui.xsd" version="531" translationDomain="kxmlgui5">
+<kpartgui name="Krita" translationDomain="kxmlgui5" version="543" xmlns="http://www.kde.org/standards/kxmlgui/1.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.kde.org/standards/kxmlgui/1.0  http://www.kde.org/standards/kxmlgui/1.0/kxmlgui.xsd">
  <MenuBar alreadyVisited="1">
   <Menu alreadyVisited="1" name="file" noMerge="1">
    <text translationDomain="krita">&amp;File</text>
@@ -56,7 +56,9 @@
    <Action name="paste_as_reference"/>
    <Action name="paste_shape_style"/>
    <Action name="paste_layer_style"/>
+   <Separator/>
    <Action name="clear"/>
+   <Separator/>
    <Action name="fill_selection_foreground_color"/>
    <Action name="fill_selection_background_color"/>
    <Action name="fill_selection_pattern"/>
@@ -66,6 +68,7 @@
     <Action name="fill_selection_background_color_opacity"/>
     <Action name="fill_selection_pattern_opacity"/>
    </Menu>
+   <Separator/>
    <Action name="stroke_shapes"/>
    <Action name="stroke_selection"/>
    <Action name="delete"/>
@@ -153,10 +156,11 @@
    <Action name="trim_to_image"/>
    <Action name="resizeimagetolayer"/>
    <Action name="resizeimagetoselection"/>
+   <Action name="purge_unused_image_data"/>
    <Separator/>
-   <Action name="imagesize" group="image_transform_merge"/>
+   <Action group="image_transform_merge" name="imagesize"/>
    <Action name="imageresolution"/>
-   <Action name="canvassize" group="canvas_resize_merge"/>
+   <Action group="canvas_resize_merge" name="canvassize"/>
    <Separator/>
    <Menu name="Rotate" noMerge="1">
     <text translationDomain="krita">&amp;Rotate</text>
@@ -250,7 +254,7 @@
    </Menu>
    <Menu name="LayerTransform" noMerge="1">
     <text translationDomain="krita">&amp;Transform</text>
-    <Action name="layersize" group="layer_transform_merge"/>
+    <Action group="layer_transform_merge" name="layersize"/>
     <Action name="mirrorNodeX"/>
     <Action name="mirrorNodeY"/>
     <Action name="layersize"/>
@@ -339,6 +343,9 @@
    <Action name="shrinkselection"/>
    <Action name="borderselection"/>
    <Action name="smoothselection"/>
+   <Separator/>
+   <Action name="enable_sap"/>
+   <Action name="configure_sap"/>
   </Menu>
   <Menu name="Filter" noMerge="1">
    <text translationDomain="krita">Filte&amp;r</text>
@@ -363,6 +370,7 @@
   </Menu>
   <Action name="window"/>
   <Separator/>
+  <Separator weakSeparator="1"/>
   <Menu alreadyVisited="1" name="tools" noMerge="1">
    <text translationDomain="krita">&amp;Tools</text>
    <Menu name="scripts" noMerge="1">
@@ -377,6 +385,7 @@
    <Separator/>
    <Action name="options_configure_toolbars"/>
    <Merge name="StandardToolBarMenuHandler"/>
+   <Action name="lock_toolbars"/>
    <Separator/>
    <Action name="view_toggledockers"/>
    <Action name="settings_dockers_menu"/>
@@ -405,6 +414,7 @@
    <Action name="help_report_bug"/>
    <Action name="buginfo"/>
    <Action name="sysinfo"/>
+   <Action name="color_management_report"/>
    <Action name="logcatdump"/>
    <Action name="crashlog"/>
    <Separator/>
@@ -412,31 +422,38 @@
    <Action name="help_about_kde"/>
   </Menu>
  </MenuBar>
- <ToolBar alreadyVisited="1" name="mainToolBar" noMerge="1" fullWidth="false">
+ <ToolBar alreadyVisited="1" fullWidth="false" name="mainToolBar" noMerge="1">
   <Text translationDomain="krita">File</Text>
-  <Action name="paintops"/>
-  <Action name="composite_actions"/>
+  <Action name="file_new"/>
+  <Action name="file_open"/>
+  <Action name="file_save"/>
  </ToolBar>
- <ToolBar name="editToolBar" noMerge="1" fullWidth="false">
+ <ToolBar fullWidth="false" name="editToolBar" noMerge="1">
   <Text translationDomain="krita">Edit</Text>
   <Action name="edit_undo"/>
   <Action name="edit_redo"/>
+  <Action name="mirror_canvas_around_canvas"/>
+  <Action name="object_transform_mirror_horizontally"/>
+  <Action name="object_transform_mirror_vertically"/>
  </ToolBar>
- <ToolBar name="BrushesAndStuff" position="top" noMerge="1">
+ <ToolBar name="BrushesAndStuff" noMerge="1" position="top">
   <Text translationDomain="krita">Brushes and Stuff</Text>
+  <Action name="gradients"/>
+  <Action name="patterns"/>
+  <Separator name="separator_0"/>
+  <Action name="paintops"/>
   <Action name="paintop_options"/>
-  <Action name="select_layout"/>
-  <Action name="mainToolBar"/>
-  <Action name="expanding_spacer_0"/>
-  <Action name="erase_action"/>
+  <Action name="composite_actions"/>
   <Action name="brushslider1"/>
   <Action name="brushslider2"/>
-  <Separator name="separator_0"/>
-  <Action name="sample_screen_color"/>
   <Action name="expanding_spacer_1"/>
-  <Action name="vmirror_action"/>
-  <Action name="hmirror_action"/>
-  <Action name="view_toggledockers"/>
-  <Action name="view_toggledockertitlebars"/>
+  <Action name="select_layout"/>
+  <Action name="workspaces"/>
+ </ToolBar>
+ <ToolBar fullWidth="false" name="customToolBar1" position="top">
+  <Text translationDomain="krita">Custom toolbar 1</Text>
+ </ToolBar>
+ <ToolBar fullWidth="false" name="customToolBar2" position="top">
+  <Text translationDomain="krita">Custom toolbar 2</Text>
  </ToolBar>
 </kpartgui>

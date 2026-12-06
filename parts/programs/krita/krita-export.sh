@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# krita-export.sh
+# krita-export.sh  (Krita 6)
 #
 # Copies the Krita files that the nix module installs from your LIVE Krita
 # folders into ./config next to this script.
@@ -14,6 +14,7 @@
 #   BUNDLES         "a.bundle b.bundle" export only these (default: all found)
 #   BUNDLE_SKIP     bundles to leave out (default: the ones Krita ships);
 #                   BUNDLE_SKIP="" skips nothing
+#   STRIP_RECENT    1 (default) removes the [RecentFiles] section from kritarc
 #   XDG_CONFIG_HOME / XDG_DATA_HOME are respected, so a sandbox run works too:
 #     HOME=/tmp/kh XDG_CONFIG_HOME=/tmp/kh/.config XDG_DATA_HOME=/tmp/kh/.local/share ./krita-export.sh
 #
@@ -21,6 +22,9 @@
 #   DEST/          kritarc  kritadisplayrc  krita5.xmlgui  color-schemes/  workspaces/
 #   DEST/bundles/  *.bundle
 #   BRUSH_DEST/    *.kpp
+#
+# Note: Krita 6 keeps its toolbar layout at $XDG_DATA_HOME/krita/krita5.xmlgui.
+# The "krita5" in the name is the xmlgui format name, not the app version.
 
 set -euo pipefail
 shopt -s nullglob
@@ -29,6 +33,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DEST="${DEST:-$SCRIPT_DIR/config}"
 BRUSH_DEST="${BRUSH_DEST:-$(dirname "${DEST%/}")/brushes}"
 BUNDLE_DEST="${BUNDLE_DEST:-${DEST%/}/bundles}"
+STRIP_RECENT="${STRIP_RECENT:-1}"
 if [[ "${DEST%/}" == "${BRUSH_DEST%/}" || "${BRUSH_DEST%/}" == "${BUNDLE_DEST%/}" ]]; then
   echo "error: DEST/BRUSH_DEST and BRUSH_DEST/BUNDLE_DEST must be different folders" >&2
   exit 1
@@ -60,13 +65,21 @@ copy_file() {
 }
 
 # --- Settings ---------------------------------------------------------------
-copy_file "$CFG/kritarc"        "kritarc"
+copy_file "$CFG/kritarc" "kritarc"
+if [[ $STRIP_RECENT == 1 && -f $DEST/kritarc ]]; then
+  tmp=$(mktemp)
+  awk '/^\[/{skip = ($0 == "[RecentFiles]")} !skip' "$DEST/kritarc" > "$tmp"
+  install -m644 -- "$tmp" "$DEST/kritarc"
+  rm -f -- "$tmp"
+  echo "  stripped [RecentFiles] from kritarc"
+fi
 copy_file "$CFG/kritadisplayrc" "kritadisplayrc"
 
 # --- Toolbar layout ---------------------------------------------------------
-# Krita 5 keeps it under kxmlgui5/krita/, Krita 6 directly in the krita folder.
+# Krita 6: $DATA/krita/krita5.xmlgui. The kxmlgui5 path is the old Krita 5
+# location, kept only as a fallback.
 toolbar=""
-for candidate in "$DATA/kxmlgui5/krita/krita5.xmlgui" "$DATA/krita/krita5.xmlgui"; do
+for candidate in "$DATA/krita/krita5.xmlgui" "$DATA/kxmlgui5/krita/krita5.xmlgui"; do
   if [[ -f $candidate ]]; then
     toolbar=$candidate
     break
@@ -124,6 +137,6 @@ for dir in "$DATA/krita/bundles" "$DATA/krita"; do
 done
 
 echo
-echo "Done. Review the changes (kritarc contains some noise like recent files),"
-echo "then 'git add' the exported files. Brushes are only installed if listed in"
-echo "the nix module's \`brushes\` list; everything in config/bundles is installed."
+echo "Done. Review the changes with 'git diff', then 'git add' the exported"
+echo "files. Brushes are only installed if listed in the nix module's"
+echo "\`brushes\` list; everything in config/bundles is installed."

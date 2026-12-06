@@ -8,7 +8,7 @@
     { pkgs, username, ... }:
     {
       environment.systemPackages = [
-        inputs.nixpkgs-krita5.legacyPackages.${pkgs.stdenv.hostPlatform.system}.krita
+		pkgs.krita
         pkgs.ffmpeg # for recording
       ];
 
@@ -90,15 +90,15 @@
           }
           # Themes and workspaces: per-file symlinks, directory stays writable
           # so Theme Creator / "Save Workspace" can still add new files.
-          // lib.optionalAttrs (builtins.pathExists ./krita/color-schemes) {
+          // lib.optionalAttrs (builtins.pathExists ./config/color-schemes) {
             "krita/color-schemes" = {
-              source = ./krita/color-schemes;
+              source = ./config/color-schemes;
               recursive = true;
             };
           }
-          // lib.optionalAttrs (builtins.pathExists ./krita/workspaces) {
+          // lib.optionalAttrs (builtins.pathExists ./config/workspaces) {
             "krita/workspaces" = {
-              source = ./krita/workspaces;
+              source = ./config/workspaces;
               recursive = true;
             };
           };
@@ -109,7 +109,7 @@
 
             ${installFile ./config/kritarc "${cfgDir}/kritarc"}
             ${installFile ./config/kritadisplayrc "${cfgDir}/kritadisplayrc"}
-            ${installFile ./config/krita5.xmlgui "${dataDir}/kxmlgui5/krita/krita5.xmlgui"}
+			${installFile ./config/krita5.xmlgui "${dataDir}/krita/krita5.xmlgui"}
             ${installDir ./config/bundles "${dataDir}/krita/bundles"}
 
             ${lib.concatMapStringsSep "\n" installBrush brushes}

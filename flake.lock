@@ -262,11 +262,11 @@
     "krita-brush-sizes-docker": {
       "flake": false,
       "locked": {
-        "lastModified": 1791185913,
-        "narHash": "sha256-b9P8F+q8iGcPdPQHy+D5eudsUrecyfRxlZKtXm8iKkU=",
+        "lastModified": 1796571203,
+        "narHash": "sha256-8fDgMr9HPoy9fiWJhPCXwi1N0kGSQiGz0ga2y5XXNfM=",
         "owner": "hruboson",
         "repo": "krita-brush-sizes-docker",
-        "rev": "0ef05ab4d22d20f6f0d5da95a7432c875ee50a1d",
+        "rev": "8fc6e03b98a9b9ed631dd2139c4a8fdb26080e81",
         "type": "github"
       },
       "original": {
@@ -294,15 +294,16 @@
     "krita-tela": {
       "flake": false,
       "locked": {
-        "lastModified": 1788275348,
-        "narHash": "sha256-XdqAng+U9g81XVzNesrHPZ1qEITFZh1qs1jC/wEKgU8=",
-        "owner": "EyeOdin",
+        "lastModified": 1786002330,
+        "narHash": "sha256-rSWuXDv2sr1cThP+enUjpFE8i6yOfHgeggsRfD9QEVc=",
+        "owner": "Hardiaus",
         "repo": "Tela",
-        "rev": "33ab8ac901f73554e6f4f3078b9fe22e50d46a83",
+        "rev": "3608356ed817c5fe6c8ac25814d8994ea3ced1c2",
         "type": "github"
       },
       "original": {
-        "owner": "EyeOdin",
+        "owner": "Hardiaus",
+        "ref": "pyqt6-compat",
         "repo": "Tela",
         "type": "github"
       }
