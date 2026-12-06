@@ -278,15 +278,16 @@
     "krita-intermediate-palette": {
       "flake": false,
       "locked": {
-        "lastModified": 1789877133,
-        "narHash": "sha256-6pXxxTvjssMN4uDx99CW/jwldiOdxz41w6uQzQBAbX4=",
-        "owner": "ameradius",
+        "lastModified": 1796572854,
+        "narHash": "sha256-n/Y9dzFg790B5KkAjCYeLWs6oo5kNoPn9yoOFunLmx8=",
+        "owner": "hruboson",
         "repo": "improved-intermediate-palette",
-        "rev": "fa445f854b56e11ec2792daaee367a46daa38208",
+        "rev": "1797bf8d15a38edb67505bf530c6e807132d729b",
         "type": "github"
       },
       "original": {
-        "owner": "ameradius",
+        "owner": "hruboson",
+        "ref": "pyqt6-fix",
         "repo": "improved-intermediate-palette",
         "type": "github"
       }

@@ -49,7 +49,7 @@
       flake = false;
     };
 	krita-intermediate-palette = {
-      url = "github:ameradius/improved-intermediate-palette";
+      url = "github:hruboson/improved-intermediate-palette?ref=pyqt6-fix";
       flake = false;
     };
 
