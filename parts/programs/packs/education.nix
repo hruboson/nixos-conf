@@ -15,7 +15,7 @@
 		home-manager.users.${username} = {
 			# File types -> app associations
 			# mimetype.io/all-types
-			xdg.mimeApps = {
+			/*xdg.mimeApps = {
 				enable = true;
 				defaultApplications = {
 					"application/x-apkg" = "anki.desktop";
@@ -37,7 +37,7 @@
 				"${pkgs.anki}/share/pixmaps/anki.png";
 
 			xdg.dataFile."icons/hicolor/48x48/mimetypes/anki-apkg.png".source =
-				"${pkgs.anki}/share/pixmaps/anki.png";
+				"${pkgs.anki}/share/pixmaps/anki.png";*/
 		};
 	};
 }
