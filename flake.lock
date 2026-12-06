@@ -262,11 +262,11 @@
     "krita-brush-sizes-docker": {
       "flake": false,
       "locked": {
-        "lastModified": 1796571203,
-        "narHash": "sha256-8fDgMr9HPoy9fiWJhPCXwi1N0kGSQiGz0ga2y5XXNfM=",
+        "lastModified": 1796571702,
+        "narHash": "sha256-/X76BDKN7eCnaleJ5KLajyN6S4S74LyJ4JzA8lrtsuI=",
         "owner": "hruboson",
         "repo": "krita-brush-sizes-docker",
-        "rev": "8fc6e03b98a9b9ed631dd2139c4a8fdb26080e81",
+        "rev": "282d7c9124566678c2b85bde45b6e09573a9c6dc",
         "type": "github"
       },
       "original": {
