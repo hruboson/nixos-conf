@@ -37,7 +37,7 @@
     # APPS
 	nixpkgs-krita5.url = "github:NixOS/nixpkgs/nixos-25.11";
     krita-tela = {
-      url = "github:EyeOdin/Tela";
+      url = "github:Hardiaus/Tela?ref=pyqt6-compat";
       flake = false;
     };
     krita-theme-creator = {
@@ -49,7 +49,7 @@
       flake = false;
     };
 	krita-intermediate-palette = {
-      url = "github:ameradius/improved-intermediate-palette";
+      url = "github:hruboson/improved-intermediate-palette?ref=pyqt6-fix";
       flake = false;
     };
 

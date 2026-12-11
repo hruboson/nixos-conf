@@ -47,6 +47,7 @@
           kdePackages.qtimageformats
           application-menu
           android-file-transfer
+		  deluge
 
           # img, video, audio
           oculante-wrapped
@@ -68,7 +69,7 @@
 
           # browser
           firefox
-          floorp-bin
+          ungoogled-chromium
 
           # office
           libreoffice-fresh
@@ -102,6 +103,13 @@
         packages = [
           "net.waterfox.waterfox"
         ];
+
+        overrides."net.waterfox.waterfox".Context = {
+          filesystems = [
+            "xdg-download:rw" # downloads folder, read-write
+            "~/Projects:ro" # Projects, read-only
+          ];
+        };
       };
 
       systemd.services.flatpak-repo = {

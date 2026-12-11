@@ -26,25 +26,9 @@
           };
         in
         [
-          prismlauncher # minecraft foss launcher
-          osu-lazer-bin # click the circles
           heroicWithExtras # epic games + steam + gog in one app
-          lutris # Windows games emulator
           bottles # can run windows games if you have the .exe file
           protontricks # install winetricks verbs (vcrun, dotnet, etc) into a game's proton prefix
-
-          libretro.beetle-psx-hw # possible ps5 controller fix
-
-          pcsx2 # PS2 emulator
-          (retroarch.withCores (
-            cores: with cores; [
-              beetle-psx-hw # PS1 emulator
-              dosbox-pure # DOS emulator
-              dolphin # Gamecube emulator
-            ]
-          ))
-
-          wayvr # VR
         ];
 
       programs.gamemode.enable = true;
@@ -69,14 +53,6 @@
       };
       hardware.steam-hardware.enable = true;
       hardware.xone.enable = true;
-
-      # VR
-      services.wivrn = {
-        enable = true;
-        openFirewall = true; # Required for wireless streaming
-        highPriority = true;
-        steam.enable = true;
-      };
 
       home-manager.users.${username} =
         {

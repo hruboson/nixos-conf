@@ -30,6 +30,18 @@
           type = lib.types.str;
           description = "Mango monitor configuration";
         };
+
+        windowRules = lib.mkOption {
+          type = lib.types.listOf lib.types.str;
+          default = [ ];
+          description = "Extra window rules, appended to the default mango window_rule list";
+        };
+
+        autostart = lib.mkOption {
+          type = lib.types.lines;
+          default = "";
+          description = "Extra shell commands, appended to mango's autostart script";
+        };
       };
       options.desktops.waybar = {
         showRotateScript = lib.mkOption {
@@ -1071,11 +1083,12 @@
               layer_rule = "animation_type_open:fade,animation_type_close:fade,layer_name:vicinae";
               window_rule = [
                 # pwvucontrol - system modal
-                "is_floating:1,animation_type_open:slide,width:1000,height:500,offset_x:100,offset_y:100,app_id:pwvucontrol"
+                "app_id:pwvucontrol,is_floating:1,animation_type_open:slide,width:1000,height:500,offset_x:100,offset_y:100"
 
                 # blueman - system modal
-                "is_floating:1,animation_type_open:slide,width:640,height:324,offset_x:100,offset_y:100,app_id:\\.blueman-manager-wrapped"
-              ];
+                "app_id:\\.blueman-manager-wrapped,is_floating:1,animation_type_open:slide,width:640,height:324,offset_x:100,offset_y:100"
+              ]
+              ++ nixosConfig.desktops.mango.windowRules;
             };
 
             autostart_sh = "
@@ -1086,6 +1099,8 @@
 			  dicons &
 
               ${lib.optionalString nixosConfig.hardware.opentabletdriver.enable "tablet-mode-init &"}
+
+			  ${nixosConfig.desktops.mango.autostart}
 			";
           };
         };

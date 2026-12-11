@@ -17,10 +17,11 @@
         self.nixosModules.mango
 
         self.nixosModules.kitty
-		self.nixosModules.appPackAndroid
+        self.nixosModules.appPackAndroid
         self.nixosModules.appPackDev
         self.nixosModules.appPackDesktop
         self.nixosModules.appPackDrawing
+        self.nixosModules.appPackGamesMinimal
         self.nixosModules.appPackNetworking
         self.nixosModules.appPackSysutils
         self.nixosModules.appPackEducation
@@ -109,10 +110,12 @@
       nix.settings.auto-optimise-store = true; # optimise /nix/store space
 
       # garbage collector
-	  # --- now handled by nh
-      /*nix.gc = {
-        automatic = true;
-        options = "--delete-older-than 14d";
-      };*/
+      # --- now handled by nh
+      /*
+        nix.gc = {
+          automatic = true;
+          options = "--delete-older-than 14d";
+        };
+      */
     };
 }
