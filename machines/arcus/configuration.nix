@@ -54,11 +54,22 @@
       };
 
       desktops.session = "mango";
-      desktops.mango.monitors = ''
-        monitor_rule=name:DP-2,width:2560,height:1440,refresh:144,x:1440,y:1080,scale:1
-        monitor_rule=name:HDMI-A-1,width:1920,height:1080,refresh:60,x:1440,y:0,scale:1
-        monitor_rule=name:HDMI-A-2,width:2560,height:1440,refresh:60,x:0,y:0,scale:1,rr:1
-      '';
+      desktops.mango = {
+        monitors = ''
+          monitor_rule=name:DP-2,width:2560,height:1440,refresh:144,x:1440,y:1080,scale:1
+          monitor_rule=name:HDMI-A-1,width:1920,height:1080,refresh:60,x:1440,y:0,scale:1
+          monitor_rule=name:HDMI-A-2,width:2560,height:1440,refresh:60,x:0,y:0,scale:1,rr:1
+        '';
+        windowRules = [
+          "app_id:^discord$,monitor:HDMI-A-2,tags:1"
+          "app_id:^(im\\.fluffychat\\.Fluffychat|fluffychat)$,monitor:HDMI-A-2,tags:1"
+        ];
+
+        autostart = ''
+            discord &
+            fluffychat &
+        '';
+      };
       desktops.waybar.showRotateScript = true;
       desktops.lockscreen.background = pkgs.fetchurl {
         name = "ocean_dark_coral.jpg";
@@ -72,7 +83,7 @@
         hash = "sha256-7oa2vQaWmsQ+evWES1XNVBfI///McOv+J/9urFN1kEM=";
       };
 
-	  # fix sddm multimonitor setup
+      # fix sddm multimonitor setup
       services.xserver.displayManager.setupCommands = ''
         ${pkgs.xrandr}/bin/xrandr --output DP-2 --auto --primary
         ${pkgs.xrandr}/bin/xrandr --output HDMI-A-1 --off
@@ -110,10 +121,9 @@
       environment.systemPackages = (
         with pkgs;
         [
-		  droidcam
+          droidcam
         ]
       );
-
 
       # NETWORK
       #networking.networkmanager.enable = true;  # Easiest to use and most distros use this by default.
@@ -130,10 +140,12 @@
       nix.settings.auto-optimise-store = true; # optimise /nix/store space
 
       # garbage collector
-	  # --- now handled by nh
-      /*nix.gc = {
-        automatic = true;
-        options = "--delete-older-than 14d";
-      };*/
+      # --- now handled by nh
+      /*
+        nix.gc = {
+          automatic = true;
+          options = "--delete-older-than 14d";
+        };
+      */
     };
 }
