@@ -29,7 +29,7 @@
             colorschemes.vague.enable = true;
 
             extraPackages = with pkgs; [
-			  curl
+              curl
 
               php
               phpactor
@@ -43,6 +43,9 @@
               isort
               go # provides gofmt
               clang-tools # provides clang-format
+
+              # linters
+              html-tidy
             ];
 
             globals = {
@@ -274,6 +277,7 @@
                     c = [ "clang-format" ];
                     cs.__raw = "{ lsp_format = 'prefer' }";
                     php = [ "php_cs_fixer" ];
+                    html = [ "prettier" ];
 
                     # fallback
                     "_" = [ "prettier" ];
@@ -556,12 +560,52 @@
                     ];
                     package = pkgs.phpactor;
                   };
+
+                  # HTML
+                  html = {
+                    enable = true;
+                    filetypes = [
+                      "html"
+                      "templ"
+                    ];
+                    settings = {
+                      html = {
+                        validate = {
+                          scripts = true;
+                          styles = true;
+                        };
+                      };
+                      css.validate = true;
+                      javascript.validate = true;
+                    };
+                  };
                 };
               };
 
               lsp-lines.enable = true;
               #lsp-format.enable = true; !this is autoformatting on save, not for me
               #lspsaga.enable = true;
+
+              lint = {
+                enable = true;
+                lintersByFt = {
+                  html = [ "tidy" ];
+                };
+
+                linters.tidy = {
+                  cmd = lib.getExe pkgs.html-tidy;
+                  args = [
+                    "-quiet"
+                    "-errors"
+                    "--gnu-emacs"
+                    "yes"
+                    "--custom-tags"
+                    "inline"
+                    "--drop-empty-elements"
+                    "no"
+                  ];
+                };
+              };
 
               fidget.enable = true;
               roslyn = {
@@ -571,7 +615,7 @@
                   silent = true;
                 };
               };
-           };
+            };
 
             extraPlugins = with pkgs.vimPlugins; [
               nvim-cokeline
@@ -690,6 +734,12 @@
                 key = "<leader>rme";
                 action = ":%s/\r//g<CR>";
                 options.desc = "Remove ^M carriage returns";
+              }
+              {
+                mode = "n";
+                key = "<leader>k";
+                action = "<cmd>:Keymaps<cr>";
+                options.desc = "Show and search for keymaps";
               }
 
               # NORMAL - void deletes (don't yank on delete)
@@ -999,6 +1049,10 @@
             ];
 
             userCommands = {
+              Keymaps = {
+                bar = false;
+                command = "Telescope keymaps";
+              };
               MD = {
                 bar = false;
                 command = "RenderMarkdown toggle";
