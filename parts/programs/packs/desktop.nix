@@ -103,6 +103,13 @@
         packages = [
           "net.waterfox.waterfox"
         ];
+
+        overrides."net.waterfox.waterfox".Context = {
+          filesystems = [
+            "xdg-download:rw" # downloads folder, read-write
+            "~/Projects:ro" # Projects, read-only
+          ];
+        };
       };
 
       systemd.services.flatpak-repo = {
