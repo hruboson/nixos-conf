@@ -292,6 +292,22 @@
         "type": "github"
       }
     },
+    "krita-pigment-o": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795875809,
+        "narHash": "sha256-UaACJxcfQhDu5JiIYLE0Dym8VwCnIVpJ5C0ui0h5u+Y=",
+        "owner": "negabakuru",
+        "repo": "Pigment.O",
+        "rev": "3c54d1065c08aa1b5d3ab723bdefd51b64ab78d7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "negabakuru",
+        "repo": "Pigment.O",
+        "type": "github"
+      }
+    },
     "krita-tela": {
       "flake": false,
       "locked": {
@@ -632,6 +648,7 @@
         "import-tree": "import-tree_2",
         "krita-brush-sizes-docker": "krita-brush-sizes-docker",
         "krita-intermediate-palette": "krita-intermediate-palette",
+        "krita-pigment-o": "krita-pigment-o",
         "krita-tela": "krita-tela",
         "krita-theme-creator": "krita-theme-creator",
         "mango": "mango",

@@ -35,7 +35,7 @@
     };
 
     # APPS
-	nixpkgs-krita5.url = "github:NixOS/nixpkgs/nixos-25.11";
+    nixpkgs-krita5.url = "github:NixOS/nixpkgs/nixos-25.11";
     krita-tela = {
       url = "github:Hardiaus/Tela?ref=pyqt6-compat";
       flake = false;
@@ -48,8 +48,12 @@
       url = "github:hruboson/krita-brush-sizes-docker";
       flake = false;
     };
-	krita-intermediate-palette = {
+    krita-intermediate-palette = {
       url = "github:hruboson/improved-intermediate-palette?ref=pyqt6-fix";
+      flake = false;
+    };
+    krita-pigment-o = {
+      url = "github:negabakuru/Pigment.O";
       flake = false;
     };
 

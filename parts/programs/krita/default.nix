@@ -50,6 +50,7 @@
             "theme_creator"
             "brush-sizes-docker"
             "improved_intermediate_palette"
+            "pigment_o"
           ];
 
           brushes = [
@@ -87,6 +88,9 @@
               "${inputs.krita-intermediate-palette}/improved_intermediate_palette";
             "krita/pykrita/improved_intermediate_palette.desktop".source =
               "${inputs.krita-intermediate-palette}/improved_intermediate_palette.desktop";
+
+            "krita/pykrita/pigment_o".source = "${inputs.krita-pigment-o}/pigment_o";
+            "krita/pykrita/pigment_o.desktop".source = "${inputs.krita-pigment-o}/pigment_o.desktop";
           }
           # Themes and workspaces: per-file symlinks, directory stays writable
           # so Theme Creator / "Save Workspace" can still add new files.
