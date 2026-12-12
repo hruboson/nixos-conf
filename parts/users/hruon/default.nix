@@ -27,6 +27,47 @@
           remote = "/Sync/Documents";
         };
       };
+
+      dashboardIcons = pkgs.fetchFromGitHub {
+        owner = "homarr-labs";
+        repo = "dashboard-icons";
+        rev = "a3b1928ca23eb004d33577c7473474aeb0d58bef";
+        hash = "sha256-tfsitrj6Y/OLs7+mpKIDakEoT8ceRmTQEctue2yH7f0=";
+        sparseCheckout = [ "svg" ]; # only grab the SVGs, the full repo is large
+      };
+
+      mkEntry = name: site: ''
+        [Desktop Entry]
+        Type=Application
+        Name=${name}
+        Exec=xdg-open ${site.url}
+        Icon=${dashboardIcons}/svg/${site.icon or (lib.toLower name)}.svg
+        Terminal=false
+        Categories=Network;
+      '';
+
+      desktopShortcuts = false;
+
+      sites = {
+        Jellyfin = {
+          url = "https://jellyfin.hrubos.dev";
+        };
+        Nextcloud = {
+          url = "https://nextcloud.hrubos.dev";
+        };
+        Forgejo = {
+          url = "https://forgejo.hrubos.dev";
+          icon = "forgejo";
+        };
+        Deluge = {
+          url = "https://deluge.hrubos.dev";
+          icon = "deluge";
+        };
+        Library = {
+          url = "https://audiobookshelf.hrubos.dev";
+          icon = "audiobookshelf";
+        };
+      };
     in
     {
       imports = [
@@ -245,6 +286,31 @@
             Install.WantedBy = [ "timers.target" ];
           }
         ) syncDirs;
+
+        xdg.dataFile = lib.mapAttrs' (
+          name: site:
+          lib.nameValuePair "applications/web-${lib.toLower name}.desktop" {
+            text = ''
+              [Desktop Entry]
+              Type=Link
+              Name=${name}
+              URL=${site.url}
+              Icon=${dashboardIcons}/svg/${site.icon or (lib.toLower name)}.svg
+            '';
+          }
+        ) sites;
+
+        # Desktop folder copies
+        home.file = lib.mkIf desktopShortcuts (
+          lib.mapAttrs' (
+            name: site:
+            lib.nameValuePair "Desktop/${name}.desktop" {
+              text = mkEntry name site;
+              executable = true;
+            }
+          ) sites
+        );
+
       };
     };
 }
