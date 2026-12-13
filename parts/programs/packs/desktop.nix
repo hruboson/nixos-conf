@@ -47,7 +47,7 @@
           kdePackages.qtimageformats
           application-menu
           android-file-transfer
-		  deluge
+          deluge
 
           # img, video, audio
           oculante-wrapped
@@ -64,8 +64,10 @@
 
           # communications
           #discord -> now managed through HM
-          element-desktop # matrix client
+          #element-desktop # matrix client
           fluffychat # matrix client
+          cinny-desktop # matrix client
+          commet-chat
 
           # browser
           firefox
