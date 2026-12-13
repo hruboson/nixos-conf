@@ -19,9 +19,8 @@
         };
         qt = {
           enable = true;
-          platformTheme.name = "gtk";
+          platformTheme.name = "adwaita";
           style.name = "adwaita-dark";
-          style.package = pkgs.adwaita-qt;
         };
         gtk = {
           enable = true;

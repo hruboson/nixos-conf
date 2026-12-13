@@ -20,7 +20,6 @@
         playerctl
 
         # maybe move this to something like appPackAndroid
-        jmtpfs
         libmtp
         android-tools
         usbutils
