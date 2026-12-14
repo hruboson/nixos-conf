@@ -716,10 +716,10 @@
     },
     "secrets": {
       "locked": {
-        "lastModified": 1795786571,
-        "narHash": "sha256-Oq1yck4BO39woAEJBhAAxp+A1pEn4Y+BKqLYd0eJ4HY=",
+        "lastModified": 1797256106,
+        "narHash": "sha256-fCdzJHvQo93CjyJ37oO1X5hSuwt3pG20e5mUSrCoMsk=",
         "ref": "main",
-        "rev": "cf5236498271324d6415bd34fd49cc4961393e9c",
+        "rev": "c55b65ad448acb622c416108345fa4237936bb17",
         "shallow": true,
         "type": "git",
         "url": "ssh://forgejo@forgejo.hrubos.dev:2222/hruboson/nixos-secrets.git"

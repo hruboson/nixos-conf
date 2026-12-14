@@ -91,6 +91,11 @@
         ${pkgs.xrandr}/bin/xrandr --output HDMI-A-2 --off
       '';
 
+      services.llamaLocal = {
+        enable = true;
+        librechat.enable = true;
+      };
+
       ## SOUND
       services.pulseaudio.enable = false;
       security.rtkit.enable = true;
