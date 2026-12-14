@@ -21,6 +21,7 @@
         self.nixosModules.wlogout
         self.nixosModules.screenlock
 
+        self.nixosModules.aiWidget
         self.nixosModules.brightnessWidget
         self.nixosModules.waitingCatWidget
       ];
@@ -65,6 +66,10 @@
 
       config = {
         desktops.components.brightnessWidget = {
+          enable = true;
+          showInWaybar = true;
+        };
+        desktops.components.aiWidget = lib.mkIf config.services.llamaLocal.enable {
           enable = true;
           showInWaybar = true;
         };
@@ -395,6 +400,7 @@
             #clock,
             #tray,
             #custom-hdmi2_rotate,
+			#custom-ai,
             #custom-brightness {
             	padding-top: 0px;
             	padding-left: 6px;
@@ -403,6 +409,7 @@
             }
             #custom-hdmi1_rotate, 
             #custom-hdmi2_rotate, 
+			#custom-ai,
             #custom-brightness {
             	padding-right: 12px;
             }
@@ -412,6 +419,7 @@
             #pulseaudio:hover,
             #network:hover,
             #custom-hdmi2_rotate:hover,
+			#custom-ai:hover,
             #custom-os_button:hover {
             	background: @bg_hover;
             	transition: background 0.25s cubic-bezier(0.165, 0.84, 0.44, 1);
@@ -465,6 +473,7 @@
             modules-right =
               (lib.optional config.desktops.waybar.showRotateScript "custom/hdmi1_rotate")
               ++ (lib.optional config.desktops.waybar.showRotateScript "custom/hdmi2_rotate")
+              ++ (lib.optional config.services.llamaLocal.enable "custom/ai")
               ++ [
                 "custom/brightness"
                 "cpu"
@@ -1084,7 +1093,10 @@
               drag_tile_to_tile = 1;
               single_scratchpad = 1;
 
-              layer_rule = "animation_type_open:fade,animation_type_close:fade,layer_name:vicinae";
+              layer_rule = [
+                "animation_type_open:fade,animation_type_close:fade,no_shadow:1,layer_name:vicinae"
+                "layer_name:widget,no_shadow:1,animation_type_open:slide,animation_type_close:slide"
+              ];
               window_rule = [
                 # pwvucontrol - system modal
                 "app_id:pwvucontrol,is_floating:1,animation_type_open:slide,width:1000,height:500,offset_x:100,offset_y:100"

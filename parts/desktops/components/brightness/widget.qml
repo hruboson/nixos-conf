@@ -1,12 +1,15 @@
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
 ShellRoot {
-    PanelWindow {
-        id: root
+	PanelWindow {
+		id: root
+		WlrLayershell.layer: WlrLayer.Top
+		WlrLayershell.namespace: "widget"
 		visible: true
 
 		anchors {
