@@ -35,31 +35,97 @@
       lc = cfg.librechat;
       llamaUnit = "${cfg.unitName}.service";
 
-      aiOffPage = pkgs.writeTextDir "ai-off.html" ''
+      aiOffPage = pkgs.writeTextDir "ai-off.html" /* html */ ''
         <!doctype html>
         <html lang="en">
-        <head>
-          <meta charset="utf-8">
-          <meta name="viewport" content="width=device-width, initial-scale=1">
-          <meta http-equiv="refresh" content="5">
-          <title>AI is off</title>
-          <style>
-            :root { color-scheme: light dark; }
-            body { font-family: system-ui, sans-serif; display: grid; place-items: center;
-                   min-height: 100vh; margin: 0; text-align: center; }
-            code { font-size: 1.3em; padding: .2em .6em; border-radius: .4em;
-                   background: rgba(127,127,127,.2); }
-            p { opacity: .75; }
-          </style>
-        </head>
-        <body>
-          <main>
-            <h1>The AI is not running</h1>
-            <p>Turn it on first by running this in a terminal:</p>
-            <p><code>AIOn</code></p>
-            <p>This page reloads every 5 seconds and will switch to the chat when it is ready.</p>
-          </main>
-        </body>
+          <head>
+            <meta charset="utf-8" />
+            <meta name="viewport" content="width=device-width, initial-scale=1" />
+            <meta http-equiv="refresh" content="5" />
+            <title>The AI is not running</title>
+            <style>
+              :root {
+                --primary-yellow: #ffca28;
+                --bg-color: #141415;
+                --text-muted: darkgray;
+              }
+
+              body {
+                background-color: var(--bg-color);
+                font-family:
+                  system-ui,
+                  -apple-system,
+                  sans-serif;
+                color: white;
+                margin: 0;
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+              }
+
+              .container {
+                text-align: center;
+                padding: 2rem;
+              }
+
+              .h1 {
+                font-size: 3rem;
+                color: white;
+                margin-bottom: 1rem;
+                position: relative;
+                display: inline-block;
+              }
+
+              .h1::before {
+                content: "<";
+                color: var(--primary-yellow);
+              }
+
+              .h1::after {
+                content: ">";
+                color: var(--primary-yellow);
+              }
+
+              p {
+                font-size: 1.1rem;
+                color: white;
+                margin-bottom: 1rem;
+              }
+
+              p.text-muted {
+                color: var(--text-muted);
+                font-size: 0.9rem;
+              }
+
+              code {
+                font-family: "Consolas", "Monaco", monospace;
+                font-size: 1.2em;
+                padding: 0.3em 0.6em;
+                border-radius: 0.4em;
+                background: rgba(255, 202, 40, 0.1);
+                color: var(--primary-yellow);
+              }
+
+              .loader {
+                margin-top: 2rem;
+                color: var(--primary-yellow);
+                font-size: 0.9rem;
+                opacity: 0.7;
+              }
+            </style>
+          </head>
+          <body>
+            <div class="container">
+              <h1 class="h1">The AI is not running</h1>
+              <p>Turn it on by running this in your terminal:</p>
+              <code>AIOn</code>
+              <p class="text-muted">
+                This page will reload automatically when the AI is ready.
+              </p>
+            </div>
+          </body>
         </html>
       '';
 
