@@ -66,7 +66,7 @@
         ];
 
         autostart = ''
-            discord &
+            vesktop &
             fluffychat &
         '';
       };
