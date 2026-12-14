@@ -15,10 +15,7 @@
       entry = registry.models.${modelName};
       spec = if builtins.isString entry then { path = entry; } else entry;
 
-      package = cfg.package.override {
-        vulkanSupport = cfg.backend == "vulkan";
-        rocmSupport = cfg.backend == "rocm";
-      };
+      package = cfg.package;
 
       probeHost =
         if
@@ -242,8 +239,9 @@
 
         package = lib.mkOption {
           type = lib.types.package;
-          default = pkgs.llama-cpp;
-          description = "Base llama-cpp package (backend flags are applied on top).";
+          default = inputs.llama-cpp.packages.${pkgs.stdenv.hostPlatform.system}.${cfg.backend};
+          defaultText = lib.literalExpression "inputs.llama-cpp.packages.<system>.<backend>";
+          description = "llama-cpp package (already backend-specific).";
         };
 
         unitName = lib.mkOption {
