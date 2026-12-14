@@ -1148,6 +1148,10 @@ You can remove all but the current generation using the command `sudo nix-collec
 
 If you want to keep only the last three generations and delete the other use the command `nix-env --delete-generations +3 --profile /nix/var/nix/profiles/system`.
 
+> [!TIP]
+> If you have the `nh` tool available, just run `nh clean all` ദ്ദി˙∇˙)ว. In my experience this works the best.
+
+
 Setting a maximum number of stored generations can be done by applying following settings in your nix configuration:
 
 ```nix
