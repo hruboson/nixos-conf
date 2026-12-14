@@ -709,6 +709,10 @@
                 toggle-action-panel = "control+K";
               };
 
+              tray = {
+                enabled = false;
+              };
+
               theme = {
                 dark = {
                   name = "vicinae-dark";
