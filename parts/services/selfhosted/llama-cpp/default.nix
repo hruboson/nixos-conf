@@ -4,6 +4,7 @@
       config,
       lib,
       pkgs,
+	  username,
       ...
     }:
     let
@@ -82,10 +83,82 @@
           fi
           if [ $(( $(date +%s) - last )) -ge "$limit" ]; then
             echo "idle for ${toString cfg.idleStopMinutes} min, stopping llama-server"
-            ${config.systemd.package}/bin/systemctl --user stop llama-server.service
+            ${config.systemd.package}/bin/systemctl --user stop ${llamaUnit}
+            ${config.systemd.package}/bin/systemctl stop librechat.service
+            ${config.systemd.package}/bin/systemctl stop mongodb.service
             exit 0
           fi
         done
+      '';
+
+      lc = cfg.librechat;
+      llamaUnit = "${cfg.unitName}.service";
+      waitLibrechat = pkgs.writeShellScript "wait-librechat" ''
+        export PATH=${
+          lib.makeBinPath [
+            pkgs.coreutils
+            pkgs.curl
+          ]
+        }
+        for _ in $(seq 1 600); do
+          kill -0 "$MAINPID" 2>/dev/null || { echo "librechat exited during startup" >&2; exit 1; }
+          curl -sf -m 2 -o /dev/null http://127.0.0.1:${toString lc.port}/health && exit 0
+          sleep 1
+        done
+        echo "librechat did not become healthy in time" >&2
+        exit 1
+      '';
+
+      aiOffPage = pkgs.writeTextDir "ai-off.html" ''
+        <!doctype html>
+        <html lang="en">
+        <head>
+          <meta charset="utf-8">
+          <meta name="viewport" content="width=device-width, initial-scale=1">
+          <meta http-equiv="refresh" content="5">
+          <title>AI is off</title>
+          <style>
+            :root { color-scheme: light dark; }
+            body { font-family: system-ui, sans-serif; display: grid; place-items: center;
+                   min-height: 100vh; margin: 0; text-align: center; }
+            code { font-size: 1.3em; padding: .2em .6em; border-radius: .4em;
+                   background: rgba(127,127,127,.2); }
+            p { opacity: .75; }
+          </style>
+        </head>
+        <body>
+          <main>
+            <h1>The AI is not running</h1>
+            <p>Turn it on first by running this in a terminal:</p>
+            <p><code>AIOn</code></p>
+            <p>This page reloads every 5 seconds and will switch to the chat when it is ready.</p>
+          </main>
+        </body>
+        </html>
+      '';
+
+      # local AI control
+      aiCtl = pkgs.writeShellScriptBin "ai" ''
+        user="systemctl --user"
+        sys="systemctl"
+        case "''${1:-toggle}" in
+          on)
+            $user start ${llamaUnit} \
+              && $sys start mongodb.service \
+              && $sys start librechat.service \
+              && echo "LibreChat: http://${lc.domain}" ;;
+          off)
+            $sys stop librechat.service
+            $sys stop mongodb.service
+            $user stop ${llamaUnit} ;;
+          toggle)
+            if $user is-active --quiet ${llamaUnit}; then exec "$0" off; else exec "$0" on; fi ;;
+          status)
+            $user --no-pager status ${llamaUnit}
+            $sys --no-pager status librechat.service mongodb.service ;;
+          *)
+            echo "usage: ai [on|off|toggle|status]" >&2; exit 1 ;;
+        esac
       '';
     in
     {
@@ -202,6 +275,27 @@
           example = 60;
           description = "Stop the server after this many idle minutes. null = never.";
         };
+
+        librechat = {
+          enable = lib.mkEnableOption "LibreChat web UI for the local llama server";
+          domain = lib.mkOption {
+            type = lib.types.str;
+            default = "ai.local";
+          };
+          port = lib.mkOption {
+            type = lib.types.port;
+            default = 3080;
+          };
+          allowRegistration = lib.mkOption {
+            type = lib.types.bool;
+            default = true;
+            description = "Set to false after creating your account.";
+          };
+          openFirewall = lib.mkOption {
+            type = lib.types.bool;
+            default = false;
+          };
+        };
       };
 
       config = lib.mkIf cfg.enable {
@@ -211,6 +305,40 @@
             message = "services.llamaLocal.model = \"${modelName}\" is not in models.json (available: ${lib.concatStringsSep ", " (builtins.attrNames registry.models)})";
           }
         ];
+
+        environment.systemPackages = [
+          aiCtl
+          (pkgs.writeShellScriptBin "AIOn" "exec ${aiCtl}/bin/ai on")
+          (pkgs.writeShellScriptBin "AIOff" "exec ${aiCtl}/bin/ai off")
+          (pkgs.writeShellScriptBin "AIToggle" "exec ${aiCtl}/bin/ai toggle")
+        ];
+
+        # ai.local resolve
+        networking.hosts."127.0.0.1" = [ lc.domain ];
+        networking.firewall.allowedTCPPorts = lib.mkIf lc.openFirewall [ 80 ];
+
+        services.nginx = {
+          enable = true;
+          virtualHosts.${lc.domain}.locations = {
+            "/" = {
+              proxyPass = "http://127.0.0.1:${toString lc.port}";
+              proxyWebsockets = true;
+              extraConfig = ''
+                proxy_buffering off;
+                proxy_read_timeout 3600s;
+                client_max_body_size 50m;
+                error_page 502 503 504 =200 /ai-off.html;
+              '';
+            };
+            "= /ai-off.html" = {
+              root = "${aiOffPage}";
+              extraConfig = ''
+                internal;
+                add_header Cache-Control "no-store" always;
+              '';
+            };
+          };
+        };
 
         # Not enabled at boot: start/stop with `systemctl --user start|stop llama-server`.
         # Start blocks until the model is loaded and /health returns OK.
@@ -266,6 +394,62 @@
           after = [ "${cfg.unitName}.service" ];
           serviceConfig.ExecStart = "${idleWatcher}";
         };
+
+        services.librechat = {
+          enable = true;
+          enableLocalDB = true;
+          env = {
+            HOST = "127.0.0.1";
+            PORT = lc.port;
+            ALLOW_REGISTRATION = lc.allowRegistration;
+            DOMAIN_CLIENT = "http://${lc.domain}";
+            DOMAIN_SERVER = "http://${lc.domain}";
+            ENDPOINTS = "custom";
+          };
+          credentials = {
+            CREDS_KEY = config.sops.secrets."librechat_creds_key".path;
+            CREDS_IV = config.sops.secrets."librechat_creds_iv".path;
+            JWT_SECRET = config.sops.secrets."librechat_jwt_secret".path;
+            JWT_REFRESH_SECRET = config.sops.secrets."librechat_refresh_secret".path;
+          };
+          settings = {
+            version = "1.2.8";
+            cache = true;
+            endpoints.custom = [
+              {
+                name = "Local llama";
+                apiKey = "none";
+                baseURL = "http://127.0.0.1:${toString cfg.port}/v1";
+                models = {
+                  default = [ modelName ];
+                  fetch = true;
+                };
+                titleConvo = true;
+                titleModel = "current_model";
+              }
+            ];
+          };
+        };
+
+        # don't start at boot, `ai on` starts them
+        systemd.services.librechat.wantedBy = lib.mkForce [ ];
+        systemd.services.mongodb.wantedBy = lib.mkForce [ ];
+        systemd.services.librechat.serviceConfig.ExecStartPost = "${waitLibrechat}";
+
+        # let your user start/stop them without sudo
+        security.polkit.enable = true;
+        security.polkit.extraConfig = ''
+          polkit.addRule(function(action, subject) {
+            if (action.id == "org.freedesktop.systemd1.manage-units" &&
+                subject.user == "${username}" &&
+                [
+                  "librechat.service",
+                  "mongodb.service"
+                ].indexOf(action.lookup("unit")) >= 0) {
+              return polkit.Result.YES;
+            }
+          });
+        '';
       };
     };
 }
