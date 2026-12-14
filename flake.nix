@@ -103,6 +103,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     youtarr-flake.url = "github:icebluerabbit/youtarr-flake";
+	llama-cpp.url = "github:ggml-org/llama.cpp";
 
     # PERSONAL PROJECTS
     tropikey = {

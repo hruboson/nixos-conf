@@ -1,6 +1,20 @@
 {
-  "default": "qwen3.6-35B-A3B-Q4",
+  "default": "qwen4-35B-A3B-Q4",
   "models": {
+    "qwen4-35B-A3B-Q4": {
+      "path": "/srv/models/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf",
+      "contextSize": 65536,
+      "gpuLayers": 99,
+      "extraArgs": [
+        "--n-cpu-moe", "20",
+        "-fa", "on",
+        "--cache-type-k", "q8_0",
+        "--cache-type-v", "q8_0",
+        "-b", "2048",
+        "-ub", "2048",
+		"--chat-template-kwargs", "{\"enable_thinking\": false}"
+      ]
+    },
     "qwen3.6-35B-A3B-Q4": {
       "path": "/srv/models/Qwen3.6-35B-A3B-UD-Q4_K_M.gguf",
       "contextSize": 65536,
