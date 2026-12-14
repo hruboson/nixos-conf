@@ -62,11 +62,12 @@
         '';
         windowRules = [
           "app_id:^discord$,monitor:HDMI-A-2,tags:1"
+          "app_id:^vesktop$,monitor:HDMI-A-2,tags:1"
           "app_id:^(im\\.fluffychat\\.Fluffychat|fluffychat)$,monitor:HDMI-A-2,tags:1"
         ];
 
         autostart = ''
-            discord &
+            vesktop &
             fluffychat &
         '';
       };

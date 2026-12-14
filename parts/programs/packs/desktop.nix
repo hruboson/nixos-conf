@@ -135,7 +135,7 @@
 
       home-manager.users.${username} = {
         nixpkgs.config.allowUnfree = true;
-        programs.discord.enable = true;
+        programs.vesktop.enable = true;
 
         # run apps without confirmation (Dolphin)
         xdg.configFile."kiorc".text = ''
