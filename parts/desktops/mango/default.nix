@@ -69,10 +69,12 @@
           enable = true;
           showInWaybar = true;
         };
-        desktops.components.aiWidget = lib.mkIf config.services.llamaLocal.enable {
-          enable = true;
-          showInWaybar = true;
-        };
+        desktops.components.aiWidget =
+          lib.optionalAttrs (config.services ? llamaLocal && config.services.llamaLocal.enable or false)
+            {
+              enable = true;
+              showInWaybar = true;
+            };
         desktops.components.waitingCatWidget = {
           enable = true;
           source = ../components/waiting-cat/waiting-4x.gif;
@@ -473,7 +475,7 @@
             modules-right =
               (lib.optional config.desktops.waybar.showRotateScript "custom/hdmi1_rotate")
               ++ (lib.optional config.desktops.waybar.showRotateScript "custom/hdmi2_rotate")
-              ++ (lib.optional config.services.llamaLocal.enable "custom/ai")
+              ++ (lib.optional (config.services ? llamaLocal && config.services.llamaLocal.enable) "custom/ai")
               ++ [
                 "custom/brightness"
                 "cpu"
