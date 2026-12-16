@@ -854,7 +854,7 @@
               repeat_rate = 25;
               repeat_delay = 600;
               numlock_on = 1;
-              xkb_rules_layout = "cz";
+              xkb_rules_layout = "cz,us";
               xkb_rules_options = "grp:alt_shift_toggle";
 
               # Trackpad
