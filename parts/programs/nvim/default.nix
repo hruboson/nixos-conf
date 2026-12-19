@@ -413,13 +413,6 @@
                   backend = "kitty";
                 };
               };
-              neoscroll = {
-                enable = true;
-                settings = {
-                  cursor_scrolls_alone = true;
-                  easing_function = "quadratic";
-                };
-              };
 
               # MISC
               neocord.enable = true;
@@ -1052,34 +1045,6 @@
                 key = "<C-Esc>";
                 action = "<C-\\><C-n>";
                 options.desc = "Exit terminal mode";
-              }
-
-              # SCROLLING
-              {
-                mode = [
-                  "n"
-                  "v"
-                  "x"
-                ];
-                key = "<ScrollWheelUp>";
-                action = "<C-y>";
-                options = {
-                  remap = true;
-                  desc = "Smooth scroll up";
-                };
-              }
-              {
-                mode = [
-                  "n"
-                  "v"
-                  "x"
-                ];
-                key = "<ScrollWheelDown>";
-                action = "<C-e>";
-                options = {
-                  remap = true;
-                  desc = "Smooth scroll down";
-                };
               }
             ];
 
