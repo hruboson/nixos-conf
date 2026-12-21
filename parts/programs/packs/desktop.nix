@@ -68,6 +68,7 @@
           fluffychat # matrix client
           cinny-desktop # matrix client
           commet-chat
+          interstellar
 
           # browser
           firefox
