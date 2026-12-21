@@ -14,6 +14,18 @@
           config,
           ...
         }:
+        let
+          sfx-player = pkgs.vimUtils.buildVimPlugin {
+            pname = "nvim.sfx_player";
+            version = "2026-09-27";
+            src = pkgs.fetchFromGitHub {
+              owner = "monok-robeto";
+              repo = "nvim.sfx_player";
+              rev = "360145045f759eaee6b28db77781f6b6b8fbd052";
+              hash = "sha256-UGFbK9wzaZ1OrX3+gYKelzjr81F7okviank0pAum+FQ=";
+            };
+          };
+        in
         {
           imports = [ inputs.nixvim.homeModules.nixvim ];
 
@@ -46,6 +58,10 @@
 
               # linters
               html-tidy
+
+			  # for sfx_player
+              mpv
+              ffmpeg
             ];
 
             globals = {
@@ -243,6 +259,8 @@
                         vim.keymap.set("n", "mM", move_marked, vim.tbl_extend("force", opts, {
                           desc = "Move marked files here",
                         }))
+                        -- play audio files in sfx_player
+                        require("nvim.sfx_player").nvimtree_attach(bufnr)
                       end
                     '';
                   };
@@ -621,6 +639,7 @@
               nvim-cokeline
               plenary-nvim # cokeline dependency
               lazyjj-nvim
+              sfx-player
             ];
 
             keymaps = [
@@ -1175,6 +1194,19 @@
               			dotnet_compiler_diagnostics_scope = "openFiles",
               		},
               	},
+              })
+
+              require("nvim.sfx_player").setup({})
+
+              -- workaround: stop playback if the popup is closed with :close or <C-w>o
+              vim.api.nvim_create_autocmd("BufWipeout", {
+              	callback = function(ev)
+              		if vim.bo[ev.buf].filetype == "sfx_player" then
+              			vim.schedule(function()
+              				require("nvim.sfx_player").close()
+              			end)
+              		end
+              	end,
               })
             '';
           };
