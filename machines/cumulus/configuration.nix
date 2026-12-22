@@ -20,6 +20,7 @@
 
         self.nixosModules.selfhostedCore
 
+        self.nixosModules.selfhostedAndroidCam
         self.nixosModules.selfhostedAudiobookshelf
         #self.nixosModules.selfhostedBentoPDF
         self.nixosModules.selfhostedCertificate
