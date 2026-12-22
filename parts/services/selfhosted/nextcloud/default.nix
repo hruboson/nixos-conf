@@ -36,9 +36,6 @@
           dbhost = "/run/postgresql";
           dbname = "nextcloud";
           dbuser = "nextcloud";
-
-          adminuser = "admin";
-          adminpassFile = config.sops.secrets.nextcloud_admin_pass.path;
         };
 
         settings = {
