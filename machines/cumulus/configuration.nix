@@ -40,6 +40,7 @@
         self.nixosModules.selfhostedTailscale
         self.nixosModules.selfhostedTandoor
         self.nixosModules.selfhostedThesis
+        self.nixosModules.selfhostedTrilium
         self.nixosModules.selfhostedWordpress
         self.nixosModules.selfhostedYoutarr
       ];

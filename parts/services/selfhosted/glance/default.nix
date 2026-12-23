@@ -124,6 +124,12 @@
 						  icon = "https://cdn.jsdelivr.net/gh/selfhst/icons/svg/ksuite-docs-light.svg";
 						  timeout = "15s";
 						}
+						{
+						  title = "Trilium";
+						  url = "https://trilium.${config.selfhosted.domain}";
+						  icon = "sh:trilium-notes";
+						  timeout = "15s";
+						}
                         {
                           title = "Komga";
                           url = "https://komga.${config.selfhosted.domain}";
