@@ -65,7 +65,7 @@
 
       fileSystems."/mnt/CUTUP" = {
         device = "/dev/disk/by-uuid/E45A03115A02E062";
-        fsType = "ntfs3";
+        fsType = "ntfs-3g";
         options = [
           "rw"
           "noatime"
