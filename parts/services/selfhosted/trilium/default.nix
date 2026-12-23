@@ -1,25 +1,35 @@
 { self, inputs, ... }: {
   flake.nixosModules.selfhostedTrilium =
-    {
-      config,
-      lib,
-      pkgs,
-      username,
-      ...
-    }:
+    { config, ... }:
     let
       port = 33318;
-      dataDir = "/var/lib/trilium";
+      secondPort = 33319;
     in
     {
+      # main instance
       services.trilium-server = {
         enable = true;
         host = "127.0.0.1";
-        port = port;
-        dataDir = dataDir;
+        inherit port;
+        dataDir = "/var/lib/trilium";
         instanceName = "Trilium notes";
       };
 
+      # second instance
+      containers.trilium-eliska = {
+        autoStart = true;
+        config = { ... }: {
+          services.trilium-server = {
+            enable = true;
+            host = "127.0.0.1";
+            port = secondPort;
+            instanceName = "Trilium - Eliška";
+          };
+          system.stateVersion = config.system.stateVersion;
+        };
+      };
+
       selfhosted.services.trilium.port = port;
+      selfhosted.services.eliska.port = secondPort;
     };
 }
