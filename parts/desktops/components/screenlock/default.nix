@@ -9,7 +9,7 @@
     }:
     {
       config = {
-		security.pam.services.hyprlock = {};
+        security.pam.services.hyprlock = { };
         security.polkit.enable = true;
         home-manager.users.${username} = {
           programs.hyprlock = {
@@ -98,11 +98,11 @@
           };
 
           wayland.windowManager.mango.autostart_sh = ''
-            					hypridle &
-            				'';
+            hypridle &
+          '';
 
           wayland.windowManager.mango.settings.switchbind = [
-            "fold,spawn_shell,systemctl suspend"
+            "lid_on,spawn_shell,systemctl suspend"
           ];
         };
       };
